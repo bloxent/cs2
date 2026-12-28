@@ -3,7 +3,7 @@
 Everything a Counter-Strike 2 server needs, on one page: maps and modes, players, settings as a form, Metamod and CounterStrikeSharp with their
 plugins, and the admins of the game.
 
-Made by [Zrzur](https://zrzur.com), part of [Byteprint](https://github.com/byteprinthq): extensions and a new look for Pterodactyl v2.
+Made by [Zrzur](https://zrzur.com), part of [Bloxent](https://github.com/bloxent): extensions and a new look for Pterodactyl v2.
 
 ![The overview of a Counter-Strike 2 server: map, players, memory and what needs attention](art/page.webp)
 
@@ -142,20 +142,20 @@ If something is different on your server, please open an issue with the answer t
 
 ## Install
 
-    byp install https://github.com/byteprinthq/cs2
+    blx install https://github.com/bloxent/cs2
 
-You need Pterodactyl v2 and [byp](https://github.com/byteprinthq/byteprint). Without byp: take the `.byp` file from the newest release, rename it to
+You need Pterodactyl v2 and [blx](https://github.com/bloxent/bloxent). Without blx: take the `.blx` file from the newest release, rename it to
 `.pteroext` and upload it under Admin, Extensions. The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
 
 Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
-English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
+English unless the extension [Languages](https://github.com/bloxent/languages) is installed.
 
 The page appears by itself where the start command, the egg or its app number (730) says Counter-Strike 2. For an egg with another name, write it into the
 settings of the extension.
 
 ## Remove it
 
-    byp remove cs2
+    blx remove cs2
 
 Remove it in the admin area. What was changed in the game stays as it is: settings, plugins, admins and maps. The line of Metamod is no longer put back by
 itself. The folder `.cs2` in the files of the server stays too, with the copies of what was changed. Delete it when you no longer need them.
@@ -173,3 +173,5 @@ The tests make a server and people of their own and take only those away again. 
 ## Licence
 
 [PolyForm Perimeter 1.0.0](LICENSE).
+
+The line "Bloxent by Zrzur" has to stay visible. Where it is removed or hidden, the extensions of Bloxent stop until it is back. The panel, its servers and its files are not touched, and nothing is sent to us. Other changes to the code are allowed as the license says.
