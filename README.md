@@ -142,12 +142,20 @@ If something is different on your server, please open an issue with the answer t
 
 ## Install
 
-Pterodactyl 2.0 or newer. Download the `.byp` package of the release and install it in the admin area under Extensions, or with `byp install`.
+    byp install https://github.com/byteprinthq/cs2
+
+You need Pterodactyl v2 and [byp](https://github.com/byteprinthq/byteprint). Without byp: take the `.byp` file from the newest release, rename it to
+`.pteroext` and upload it under Admin, Extensions. The queue worker and the scheduler of the panel have to run, as the panel itself needs them.
+
+Seven languages: English, Arabic, German, French, Spanish, Russian, Chinese. The panel takes the word in its menu from the package, so that one stays
+English unless the extension [Languages](https://github.com/byteprinthq/languages) is installed.
 
 The page appears by itself where the start command, the egg or its app number (730) says Counter-Strike 2. For an egg with another name, write it into the
 settings of the extension.
 
-## Taking it away
+## Remove it
+
+    byp remove cs2
 
 Remove it in the admin area. What was changed in the game stays as it is: settings, plugins, admins and maps. The line of Metamod is no longer put back by
 itself. The folder `.cs2` in the files of the server stays too, with the copies of what was changed. Delete it when you no longer need them.
