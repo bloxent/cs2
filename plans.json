@@ -1,0 +1,7 @@
+{
+  "version": 1,
+  "games": ["cs2"],
+  "tab": "overview",
+  "closing": "stays",
+  "limits": {}
+}

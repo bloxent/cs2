@@ -1,0 +1,20 @@
+{
+  "id": "cs2",
+  "name": "Counter-Strike 2",
+  "version": "1.0.0",
+  "author": "Zrzur",
+  "license": "PolyForm-Perimeter-1.0.0",
+  "icon": "art/icon.png",
+  "description": "Everything a Counter-Strike 2 server needs in one place: maps and modes, players, settings as a form, Metamod and CounterStrikeSharp with their plugins, admins, and the plugin line back after every update.",
+  "provider": "Cs2\\Cs2Provider",
+  "autoload": { "Cs2\\": "php/" },
+  "requires": { "panel": "^2.0", "php": "^8.3", "sdk": "^2.0" },
+  "ui": {
+    "entry": "dist/client.js",
+    "mode": "native",
+    "prefix": "cstwo",
+    "screens": [
+      { "id": "main", "area": "server", "path": "cs2", "permission": ["ext.cs2.view"], "when": { "runtime": true }, "nav": { "label": "Counter-Strike 2", "icon": "bomb", "order": 47 } }
+    ]
+  }
+}

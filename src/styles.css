@@ -1,0 +1,690 @@
+/* Your classes start with cstwo- so they never touch the panel's. The colours are the panel's, so every theme fits. */
+@import 'tailwindcss/theme.css' layer(theme) prefix(cstwo);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(cstwo);
+@import '@pterodactyl/sdk/theme.css';
+
+/* The panel's quiet colour is hard to read on its cards. With a part of the text colour in it, it reaches 4.5 to 1 in dark and in light. */
+.cstwo-page,
+.cstwo-ask {
+    --cstwo-quiet: color-mix(in oklab, var(--muted-foreground) 22%, var(--foreground));
+    --cstwo-bad: color-mix(in oklab, var(--destructive) 20%, var(--foreground));
+}
+.light :is(.cstwo-page, .cstwo-ask) {
+    --cstwo-bad: color-mix(in oklab, var(--destructive) 60%, var(--foreground));
+}
+.cstwo-page :is(button, h2, h3, h4, label),
+[role='dialog'][data-cs2] :is(button, h2, h3, h4, label) {
+    letter-spacing: normal;
+    text-transform: none;
+}
+.cstwo-page [role='alert']:has(> svg, > * > svg) {
+    background: none;
+}
+.cstwo-page .cstwo-text,
+[role='dialog'][data-cs2] .cstwo-text {
+    border-color: var(--border);
+    background: none;
+    color: var(--foreground);
+}
+
+.cstwo-page,
+.cstwo-stack,
+.cstwo-ask {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+}
+/* Cards of the panel keep their own box; what is in them gets room. */
+.cstwo-stack > * > * {
+    min-width: 0;
+}
+.cstwo-stack :is(.cstwo-quiet, label) + :is(div, ul, ol, form, input, button, p) {
+    margin-top: 0.5rem;
+}
+.cstwo-stack :is(.cstwo-list, .cstwo-items, .cstwo-presets, .cstwo-picks, .cstwo-order) + button,
+.cstwo-stack :is(.cstwo-list, .cstwo-presets) + form {
+    margin-top: 0.75rem;
+}
+.cstwo-two {
+    display: grid;
+    gap: 1rem;
+    align-items: start;
+}
+.cstwo-two > * {
+    min-width: 0;
+}
+@media (min-width: 1100px) {
+    .cstwo-two {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+.cstwo-part {
+    animation: cstwo-in 160ms ease-out;
+}
+@keyframes cstwo-in {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+}
+
+.cstwo-tabs {
+    display: flex;
+    gap: 1.25rem;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--border);
+    scrollbar-width: none;
+}
+.cstwo-tab {
+    position: relative;
+    flex: none;
+    min-height: 2.75rem;
+    color: var(--cstwo-quiet);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.cstwo-tab::after {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.5);
+    transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.cstwo-tab:hover,
+.cstwo-tab[aria-selected='true'] {
+    color: var(--foreground);
+}
+.cstwo-tab[aria-selected='true']::after {
+    opacity: 1;
+    transform: none;
+}
+
+.cstwo-quiet {
+    color: var(--cstwo-quiet);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.cstwo-wrong {
+    color: var(--cstwo-bad);
+    font-size: 0.875rem;
+    overflow-wrap: anywhere;
+}
+.cstwo-link {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.cstwo-dot {
+    display: inline-block;
+    flex: none;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-inline-end: 0.5rem;
+    border-radius: 50%;
+    background: var(--muted-foreground);
+}
+.cstwo-dot-good {
+    background: #3fb27f;
+}
+.cstwo-dot-warn {
+    background: #d99a2b;
+}
+.cstwo-dot-bad {
+    background: var(--destructive);
+}
+.cstwo-problem,
+.cstwo-bar,
+.cstwo-row,
+.cstwo-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
+.cstwo-bar > :is(input, div):first-child,
+.cstwo-bar > input {
+    flex: 1 1 14rem;
+    width: auto;
+    min-width: 0;
+}
+.cstwo-grow {
+    flex: 1 1 10rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.cstwo-grow > .cstwo-tag {
+    margin-inline-start: 0.75rem;
+}
+.cstwo-waiting {
+    display: flex;
+    justify-content: center;
+    padding-block: 2.5rem;
+}
+.cstwo-tag {
+    display: inline-flex;
+    align-items: center;
+    font-size: 0.8125rem;
+    color: var(--cstwo-quiet);
+}
+.cstwo-number {
+    min-width: 1.75rem;
+    color: var(--cstwo-quiet);
+    font-variant-numeric: tabular-nums;
+}
+
+/* Small quiet buttons and the ones that are only a sign */
+.cstwo-small,
+.cstwo-picks button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.5rem;
+    max-width: 100%;
+    padding-inline: 0.875rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+.cstwo-stack > .cstwo-small {
+    align-self: start;
+}
+.cstwo-small:hover:enabled,
+.cstwo-picks button:hover:enabled,
+.cstwo-presets button:hover:enabled {
+    border-color: var(--muted-foreground);
+}
+.cstwo-small:active:enabled,
+.cstwo-picks button:active:enabled,
+.cstwo-presets button:active:enabled,
+.cstwo-plain:active:enabled {
+    transform: scale(0.97);
+}
+.cstwo-small:disabled,
+.cstwo-picks button:disabled,
+.cstwo-presets button:disabled,
+.cstwo-plain:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+.cstwo-picks button[aria-pressed='true'],
+.cstwo-presets button[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.cstwo-picks {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.cstwo-plain {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2.5rem;
+    height: 2.5rem;
+    border: 0;
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--cstwo-quiet);
+    cursor: pointer;
+    transition: color 140ms ease-out, transform 140ms ease-out;
+}
+.cstwo-plain:hover:enabled {
+    color: var(--foreground);
+}
+.cstwo-plain svg {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* Choices as cards: presets and the parts of the world */
+.cstwo-presets {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    gap: 0.75rem;
+}
+.cstwo-presets button {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
+    padding: 0.875rem 1rem;
+    border: 1px solid var(--border);
+    border-radius: 0.625rem;
+    background: none;
+    color: var(--foreground);
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+    transition: border-color 140ms ease-out, transform 140ms ease-out, opacity 140ms ease-out;
+}
+
+/* Lists */
+.cstwo-list li,
+.cstwo-order li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding-block: 0.375rem;
+    border-top: 1px solid var(--border);
+}
+.cstwo-list li:first-child,
+.cstwo-order li:first-child,
+.cstwo-items li:first-child {
+    border-top: 0;
+}
+.cstwo-list .cstwo-dot {
+    margin: 0;
+}
+.cstwo-list li > span:not([class]) {
+    flex: 1 1 12rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+.cstwo-order li {
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+}
+.cstwo-items li {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding-block: 0.75rem;
+    border-top: 1px solid var(--border);
+}
+.cstwo-head .cstwo-grow {
+    display: flex;
+    flex-direction: column;
+}
+.cstwo-scroll {
+    max-height: 45vh;
+    overflow-y: auto;
+}
+.cstwo-list strong {
+    font-weight: 600;
+}
+.cstwo-was {
+    font-size: 0.875rem;
+    color: var(--cstwo-quiet);
+}
+.cstwo-level {
+    min-width: 9rem;
+}
+.cstwo-diff h4 {
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+}
+.cstwo-diff p {
+    overflow-wrap: anywhere;
+}
+
+/* The overview: four facts in a row, two on a phone */
+.cstwo-facts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(9.5rem, 100%), 1fr));
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+    overflow: hidden;
+}
+.cstwo-facts > div {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 1rem 1.25rem;
+    /* A line between neighbours, whatever the number of columns. */
+    box-shadow: -1px 0 0 var(--border), 0 -1px 0 var(--border);
+}
+.cstwo-facts dt {
+    color: var(--cstwo-quiet);
+    font-size: 0.875rem;
+}
+.cstwo-facts dd {
+    display: flex;
+    align-items: center;
+    font-size: 1.5rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+
+/* The sandbox form */
+.cstwo-group {
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.cstwo-group h3 button {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    min-height: 3.25rem;
+    padding-inline: 1.25rem;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: start;
+    cursor: pointer;
+}
+.cstwo-fields {
+    padding-inline: 1.25rem;
+    animation: cstwo-in 160ms ease-out;
+}
+.cstwo-field {
+    display: grid;
+    gap: 0.5rem 1.5rem;
+    padding-block: 0.875rem;
+    border-top: 1px solid var(--border);
+}
+@media (min-width: 720px) {
+    .cstwo-field {
+        grid-template-columns: minmax(0, 1fr) 15rem;
+        align-items: start;
+    }
+}
+.cstwo-about {
+    min-width: 0;
+}
+.cstwo-about label {
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+}
+.cstwo-control {
+    min-width: 0;
+}
+.cstwo-control input {
+    width: 100%;
+}
+
+/* What is not saved yet stays in reach */
+.cstwo-save {
+    position: sticky;
+    bottom: 0.75rem;
+    z-index: 5;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--primary);
+    border-radius: 0.75rem;
+    background: var(--card);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+.cstwo-save > span:first-child {
+    margin-inline-end: auto;
+}
+.cstwo-code,
+.cstwo-answer {
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.cstwo-answer {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    margin-block: 0.5rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .cstwo-page *,
+    .cstwo-ask * {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Every button can be hit with a finger */
+.cstwo-page button,
+.cstwo-ask button {
+    min-height: 2.5rem;
+}
+.cstwo-moving progress {
+    display: block;
+    width: 100%;
+    height: 0.5rem;
+    margin-block: 0.5rem;
+    border: 0;
+    border-radius: 0.25rem;
+    overflow: hidden;
+    accent-color: var(--primary);
+}
+
+/* Lists of worlds, people, mods */
+.cstwo-rows > li {
+    border-top: 1px solid var(--border);
+    padding-block: 0.75rem;
+}
+.cstwo-rows > li:first-child {
+    border-top: 0;
+}
+.cstwo-row > .cstwo-dot {
+    margin: 0;
+}
+.cstwo-title {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+}
+.cstwo-doing {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+.cstwo-line {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+}
+.cstwo-line > label {
+    font-weight: 500;
+}
+.cstwo-line input:not([type='checkbox']) {
+    width: 100%;
+}
+.cstwo-top {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 0.5rem;
+}
+.cstwo-facts dd {
+    flex-wrap: wrap;
+    font-size: 1.25rem;
+    overflow-wrap: anywhere;
+}
+.cstwo-colour {
+    height: 2.5rem;
+    padding: 0.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    cursor: pointer;
+}
+
+/* What follows a row, a list or a field in a card keeps its distance. A dialog and a form in columns have a gap of their own. */
+.cstwo-stack :is(.cstwo-row, .cstwo-rows, .cstwo-facts, .cstwo-bar, .cstwo-line, .cstwo-moving) + :not(.cstwo-ask > *, .cstwo-stack > *, .cstwo-rows > *, .cstwo-row > *, .cstwo-grow > *) {
+    margin-top: 0.75rem;
+}
+.cstwo-title > .cstwo-tag {
+    margin-inline-start: 0.75rem;
+}
+.cstwo-line > .cstwo-quiet {
+    margin-top: 0;
+}
+.cstwo-short {
+    max-width: 26rem;
+}
+.cstwo-line > button {
+    align-self: flex-start;
+}
+.cstwo-row .cstwo-quiet.cstwo-cap::first-letter {
+    text-transform: uppercase;
+}
+.cstwo-quiet:empty {
+    display: none;
+}
+
+/* What is being done right now, above the tabs' content */
+.cstwo-now {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1.25rem;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: var(--card);
+}
+.cstwo-now > .cstwo-dot {
+    margin: 0;
+}
+.cstwo-pairs {
+    display: grid;
+    gap: 0.75rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+    margin-block: 0.5rem;
+}
+.cstwo-pairs dt {
+    color: var(--cstwo-quiet);
+    font-size: 0.875rem;
+}
+.cstwo-pairs dd {
+    overflow-wrap: anywhere;
+}
+.cstwo-small[aria-pressed='true'] {
+    border-color: var(--primary);
+    box-shadow: inset 0 0 0 1px var(--primary);
+}
+.cstwo-area {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.5rem;
+    background: none;
+    color: var(--foreground);
+    font-family: var(--font-mono, monospace);
+    font-size: 0.8125rem;
+}
+.cstwo-how {
+    display: grid;
+    gap: 0.5rem;
+    margin-block: 0.75rem;
+    padding-inline-start: 1.25rem;
+    list-style: disc;
+    font-size: 0.9375rem;
+}
+.cstwo-time {
+    display: flex;
+    gap: 0.5rem;
+}
+.cstwo-chart {
+    margin-block: 0.75rem;
+}
+.cstwo-chart svg {
+    display: block;
+    width: 100%;
+    height: 7.5rem;
+    border-block-end: 1px solid var(--border);
+}
+.cstwo-chart path,
+.cstwo-chart line {
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2;
+    vector-effect: non-scaling-stroke;
+}
+.cstwo-chart line {
+    stroke: #d99a2b;
+    stroke-width: 1;
+    stroke-dasharray: 5 4;
+}
+.cstwo-chart .cstwo-chart-limit {
+    stroke: var(--destructive);
+}
+.cstwo-chart figcaption {
+    /* The curve runs from left to right in every language, so its times do too. */
+    direction: ltr;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.375rem;
+    color: var(--cstwo-quiet);
+    font-size: 0.8125rem;
+}
+.cstwo-ask > button {
+    align-self: start;
+}
+
+.cstwo-page button + .cstwo-quiet {
+    margin-block-start: 0.75rem;
+}
+.cstwo-small {
+    flex: none;
+    white-space: nowrap;
+}
+.cstwo-page p + .cstwo-ask {
+    margin-top: 0.75rem;
+}
+.cstwo-part .cstwo-line {
+    max-width: 32rem;
+}
+.cstwo-chart figcaption > * {
+    unicode-bidi: plaintext;
+}
+
+.cstwo-picks + .cstwo-line,
+.cstwo-bar + button,
+.cstwo-bar + .cstwo-moving,
+.cstwo-rows + button {
+    margin-top: 0.75rem;
+}
+.cstwo-field:first-child {
+    border-top: 0;
+}
+
+/* The panel's dialogs align their text to the left in every language. */
+.cstwo-ask {
+    text-align: start;
+}
+/* The panel keeps room for the closing cross right of the title, in Arabic it is on the left. */
+[role='dialog'][data-cs2]:dir(rtl) h2 {
+    padding-inline: 0 1rem;
+}
+/* The hidden field for a file stands between the two. */
+.cstwo-stack input[type='file'] + * {
+    margin-top: 0.75rem;
+}
+/* The panel's sign of a warning has its gap on the right only. */
+.cstwo-page[dir='rtl'] [role='alert'] > svg {
+    margin-inline: 0 0.75rem;
+}
+/* On small screens the panel's own bar lies at the bottom of the window. */
+@media (max-width: 1023px) {
+    .cstwo-save {
+        bottom: 4.75rem;
+    }
+}
